@@ -78,7 +78,8 @@ def index_chart():
         ax.text(0, 1.25, name, transform=ax.transAxes, fontsize=13, fontweight="bold", color="#111827")
         ax.text(0, 1.08, f"{close:,.2f}", transform=ax.transAxes, fontsize=19, fontweight="bold", color="#111827")
         ax.text(0.98, 1.10, f"{arr} {abs(chg):,.2f} ({pct:+.2f}%)", transform=ax.transAxes, fontsize=12, color=col, ha="right")
-        ax.text(1.0, prev, f" {prev:,.2f}", transform=ax.get_yaxis_transform(), fontsize=8, color=GRAY, va="bottom", ha="left")
+        ax.text(0.01, prev, f"전일 {prev:,.2f}", transform=ax.get_yaxis_transform(), fontsize=8.5, color="#6b7280",
+                va="bottom", ha="left")
     tzlabel = "뉴욕 시간" if MKT == "us" else "한국 시간"
     fig.text(0.03, 0.02, f"{day} 장중 5분봉 · 점선 = 전일 종가 · {tzlabel}", fontsize=9, color="#6b7280")
     fig.savefig(f"charts/{MKT}_index.png", dpi=150, facecolor="white"); plt.close(fig)
