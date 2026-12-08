@@ -108,8 +108,9 @@ def heatmap():
     rects = squarify.squarify(sizes, 0, 0, 1500, 840)
     for r, (_, row) in zip(rects, df.iterrows()):
         ax.add_patch(plt.Rectangle((r["x"], r["y"]), r["dx"], r["dy"], facecolor=color(row["chg"]), edgecolor="white", lw=2))
-        area = r["dx"] * r["dy"]; fs = max(7, min(22, (area ** 0.5) / 7))
-        if area > 2500:
+        area = r["dx"] * r["dy"]
+        fs = min(22, (area ** 0.5) / 7, r["dx"] * 0.62 / max(len(row["name"]), 4), r["dy"] * 0.28)
+        if fs >= 6.5:
             ax.text(r["x"] + r["dx"] / 2, r["y"] + r["dy"] / 2, f"{row['name']}\n{row['chg']:+.2f}%",
                     ha="center", va="center", color="white", fontsize=fs, fontweight="bold")
     ax.set_xlim(0, 1500); ax.set_ylim(840, 0); ax.axis("off")
