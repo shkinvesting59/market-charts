@@ -1,0 +1,32 @@
+name: market-charts
+on:
+  schedule:
+    - cron: "1 21 * * 1-5"   # 06:01 KST Tue-Sat  -> US
+    - cron: "38 6 * * 1-5"   # 15:38 KST Mon-Fri  -> KR
+  workflow_dispatch:
+    inputs:
+      market:
+        description: "us or kr"
+        required: true
+        default: "us"
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+      - run: pip install -q yfinance pandas numpy matplotlib squarify
+      - name: pick market
+        id: m
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "mkt=${{ inputs.market }}" >> $GITHUB_OUTPUT;
+          elif [ "${{ github.event.schedule }}" = "1 21 * * 1-5" ]; then echo "mkt=us" >> $GITHUB_OUTPUT;
+          else echo "mkt=kr" >> $GITHUB_OUTPUT; fi
+      - run: python make_charts.py ${{ steps.m.outputs.mkt }}
+      - run: |
+          git config user.name "chart-bot"; git config user.email "chart-bot@users.noreply.github.com"
+          git add charts && git commit -m "charts ${{ steps.m.outputs.mkt }} $(date -u +%F)" && git push || echo "no change"
