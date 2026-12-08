@@ -2,7 +2,7 @@
 Usage: python make_charts.py us|kr
 Outputs charts/{mkt}_index.png, charts/{mkt}_heatmap.png, charts/{mkt}_meta.json
 """
-import sys, json, datetime as dt
+import sys, os, json, datetime as dt, requests
 import numpy as np, pandas as pd, yfinance as yf
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt, matplotlib.font_manager as fm
@@ -119,7 +119,33 @@ def heatmap():
     fig.savefig(f"charts/{MKT}_heatmap.png", dpi=110, facecolor="white"); plt.close(fig)
     return d, len(df)
 
+def ecos_series(stat, item, n=5):
+    key = os.environ.get("ECOS_KEY", "").strip()
+    if not key:
+        return None
+    end = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()
+    start = end - dt.timedelta(days=14)
+    u = (f"https://ecos.bok.or.kr/api/StatisticSearch/{key}/json/kr/1/30/{stat}/D/"
+         f"{start:%Y%m%d}/{end:%Y%m%d}/{item}")
+    try:
+        rows = requests.get(u, timeout=20).json()["StatisticSearch"]["row"]
+        return [(r["TIME"], float(r["DATA_VALUE"])) for r in rows][-n:]
+    except Exception as e:
+        print("ECOS fail", stat, item, e)
+        return None
+
+def ecos_block():
+    out = {}
+    for name, stat, item, unit in [("usdkrw", "731Y003", "0000003", "원"), ("ktb3y", "817Y002", "010200000", "%")]:
+        s = ecos_series(stat, item)
+        if s and len(s) >= 2:
+            (d0, v0), (d1, v1) = s[-2], s[-1]
+            out[name] = {"date": d1, "value": v1, "prev_date": d0, "prev": v0, "chg": round(v1 - v0, 3), "unit": unit}
+    return out
+
 meta = index_chart()
+if MKT == "kr":
+    meta["ecos"] = ecos_block()
 hd, hn = heatmap()
 meta["heatmap_date"] = hd; meta["heatmap_n"] = hn
 meta["generated_utc"] = dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
