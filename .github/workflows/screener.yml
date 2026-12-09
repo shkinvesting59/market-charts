@@ -1,27 +1,45 @@
 name: kr-screener
 on:
   schedule:
-    - cron: "12 7 * * 1-5"   # 16:12 KST Mon-Fri
+    # GitHub drops or delays scheduled runs at busy times, so try several times.
+    # Each run exits early if today's file is already committed.
+    - cron: "3 7 * * 1-5"    # 16:03 KST
+    - cron: "17 7 * * 1-5"   # 16:17 KST
+    - cron: "33 7 * * 1-5"   # 16:33 KST
+    - cron: "48 7 * * 1-5"   # 16:48 KST
+    - cron: "7 8 * * 1-5"    # 17:07 KST
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: kr-screener
+  cancel-in-progress: false
 jobs:
   screener:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.11" }
-      - run: pip install -q requests beautifulsoup4
-      - name: fetch (retry until today's data, up to ~30 min)
+      - name: already done today?
+        id: check
         run: |
-          for i in 1 2 3 4 5 6 7; do
+          d=$(python3 -c "import json;print(json.load(open('charts/kr_screener.json')).get('date') or '')" 2>/dev/null || true)
+          if [ "$d" = "$(TZ=Asia/Seoul date +%F)" ]; then echo "done=1" >> "$GITHUB_OUTPUT"; echo "today's file exists, skipping"; fi
+      - if: steps.check.outputs.done != '1'
+        uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - if: steps.check.outputs.done != '1'
+        run: pip install -q requests beautifulsoup4
+      - if: steps.check.outputs.done != '1'
+        name: fetch (retry until today's data, up to ~20 min)
+        run: |
+          for i in 1 2 3 4 5; do
             python screener.py
             d=$(python -c "import json;print(json.load(open('charts/kr_screener.json')).get('date') or '')")
             [ "$d" = "$(TZ=Asia/Seoul date +%F)" ] && break
             echo "not updated yet ($d), waiting"; sleep 300
           done
-      - run: |
+      - if: steps.check.outputs.done != '1'
+        run: |
           git config user.name "chart-bot"; git config user.email "chart-bot@users.noreply.github.com"
           git pull -q --rebase origin main || true
           git add charts/kr_screener.json && git commit -m "screener kr $(date -u +%F)" && git push || echo "no change"
