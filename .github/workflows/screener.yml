@@ -1,7 +1,7 @@
 name: kr-screener
 on:
   schedule:
-    - cron: "30 8 * * 1-5"   # 17:30 KST Mon-Fri
+    - cron: "12 7 * * 1-5"   # 16:12 KST Mon-Fri
   workflow_dispatch:
 permissions:
   contents: write
