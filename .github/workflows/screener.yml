@@ -1,0 +1,27 @@
+name: kr-screener
+on:
+  schedule:
+    - cron: "30 8 * * 1-5"   # 17:30 KST Mon-Fri
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  screener:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q requests beautifulsoup4
+      - name: fetch (retry until today's data, up to ~30 min)
+        run: |
+          for i in 1 2 3 4 5 6 7; do
+            python screener.py
+            d=$(python -c "import json;print(json.load(open('charts/kr_screener.json')).get('date') or '')")
+            [ "$d" = "$(TZ=Asia/Seoul date +%F)" ] && break
+            echo "not updated yet ($d), waiting"; sleep 300
+          done
+      - run: |
+          git config user.name "chart-bot"; git config user.email "chart-bot@users.noreply.github.com"
+          git pull -q --rebase origin main || true
+          git add charts/kr_screener.json && git commit -m "screener kr $(date -u +%F)" && git push || echo "no change"

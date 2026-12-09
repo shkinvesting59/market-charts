@@ -29,8 +29,6 @@ jobs:
       - run: python make_charts.py ${{ steps.m.outputs.mkt }}
         env:
           ECOS_KEY: ${{ secrets.ECOS_KEY }}
-      - if: steps.m.outputs.mkt == 'kr'
-        run: python screener.py
       - run: |
           git config user.name "chart-bot"; git config user.email "chart-bot@users.noreply.github.com"
           git add charts && git commit -m "charts ${{ steps.m.outputs.mkt }} $(date -u +%F)" && git push || echo "no change"
