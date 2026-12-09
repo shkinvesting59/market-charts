@@ -41,5 +41,5 @@ jobs:
       - if: steps.check.outputs.done != '1'
         run: |
           git config user.name "chart-bot"; git config user.email "chart-bot@users.noreply.github.com"
-          git pull -q --rebase origin main || true
-          git add charts/kr_screener.json && git commit -m "screener kr $(date -u +%F)" && git push || echo "no change"
+          git add charts/kr_screener.json && git commit -q -m "screener kr $(date -u +%F)" || { echo "no change"; exit 0; }
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done

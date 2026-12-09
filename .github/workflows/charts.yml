@@ -1,8 +1,18 @@
 name: market-charts
 on:
   schedule:
-    - cron: "1 21 * * 1-5"   # 06:01 KST Tue-Sat  -> US
-    - cron: "38 6 * * 1-5"   # 15:38 KST Mon-Fri  -> KR
+    # GitHub drops or delays scheduled runs at busy times, so try several times.
+    # Each run exits early once today's charts are committed.
+    - cron: "3 21 * * 1-5"    # 06:03 KST Tue-Sat -> US
+    - cron: "18 21 * * 1-5"   # 06:18 KST
+    - cron: "35 21 * * 1-5"   # 06:35 KST
+    - cron: "55 21 * * 1-5"   # 06:55 KST
+    - cron: "20 22 * * 1-5"   # 07:20 KST (last US slot)
+    - cron: "33 6 * * 1-5"    # 15:33 KST Mon-Fri -> KR
+    - cron: "43 6 * * 1-5"    # 15:43 KST
+    - cron: "55 6 * * 1-5"    # 15:55 KST
+    - cron: "10 7 * * 1-5"    # 16:10 KST
+    - cron: "30 7 * * 1-5"    # 16:30 KST (last KR slot)
   workflow_dispatch:
     inputs:
       market:
@@ -11,24 +21,43 @@ on:
         default: "us"
 permissions:
   contents: write
+concurrency:
+  group: market-charts
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.11" }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
-      - run: pip install -q yfinance pandas numpy matplotlib squarify requests beautifulsoup4
-      - name: pick market
+      - name: pick market / expected date
         id: m
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "mkt=${{ inputs.market }}" >> $GITHUB_OUTPUT;
-          elif [ "${{ github.event.schedule }}" = "1 21 * * 1-5" ]; then echo "mkt=us" >> $GITHUB_OUTPUT;
-          else echo "mkt=kr" >> $GITHUB_OUTPUT; fi
-      - run: python make_charts.py ${{ steps.m.outputs.mkt }}
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then mkt="${{ inputs.market }}"
+          else h=$(date -u +%H); if [ "$h" -ge 20 ] || [ "$h" -lt 2 ]; then mkt=us; else mkt=kr; fi; fi
+          if [ "$mkt" = us ]; then want=$(TZ=America/New_York date +%F); key='^GSPC'; else want=$(TZ=Asia/Seoul date +%F); key='^KS11'; fi
+          last=0
+          case "${{ github.event.schedule }}" in "20 22 * * 1-5"|"30 7 * * 1-5") last=1;; esac
+          [ "${{ github.event_name }}" = "workflow_dispatch" ] && last=1
+          have=$(python3 -c "import json;print(json.load(open('charts/${mkt}_meta.json')).get('$key',{}).get('date',''))" 2>/dev/null || true)
+          echo "mkt=$mkt" >> $GITHUB_OUTPUT; echo "want=$want" >> $GITHUB_OUTPUT; echo "key=$key" >> $GITHUB_OUTPUT; echo "last=$last" >> $GITHUB_OUTPUT
+          if [ "$have" = "$want" ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then echo "done=1" >> $GITHUB_OUTPUT; echo "already have $mkt $want, skipping"; fi
+      - if: steps.m.outputs.done != '1'
+        uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - if: steps.m.outputs.done != '1'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+      - if: steps.m.outputs.done != '1'
+        run: pip install -q yfinance pandas numpy matplotlib squarify requests beautifulsoup4
+      - if: steps.m.outputs.done != '1'
+        run: python make_charts.py ${{ steps.m.outputs.mkt }}
         env:
           ECOS_KEY: ${{ secrets.ECOS_KEY }}
-      - run: |
+      - if: steps.m.outputs.done != '1'
+        name: commit (only today's data, except on the last slot)
+        run: |
+          got=$(python -c "import json;print(json.load(open('charts/${{ steps.m.outputs.mkt }}_meta.json')).get('${{ steps.m.outputs.key }}',{}).get('date',''))")
+          if [ "$got" != "${{ steps.m.outputs.want }}" ] && [ "${{ steps.m.outputs.last }}" != "1" ]; then
+            echo "data date $got != ${{ steps.m.outputs.want }}; leaving it for the next slot"; exit 0; fi
           git config user.name "chart-bot"; git config user.email "chart-bot@users.noreply.github.com"
-          git add charts && git commit -m "charts ${{ steps.m.outputs.mkt }} $(date -u +%F)" && git push || echo "no change"
+          git add charts && git commit -q -m "charts ${{ steps.m.outputs.mkt }} $(date -u +%F)" || { echo "no change"; exit 0; }
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
