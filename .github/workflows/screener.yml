@@ -22,7 +22,7 @@ jobs:
       - name: already done today?
         id: check
         run: |
-          d=$(python3 -c "import json;print(json.load(open('charts/kr_screener.json')).get('date') or '')" 2>/dev/null || true)
+          d=$(python3 -c "import json;j=json.load(open('charts/kr_screener.json'));v={j.get(k) for k in ('date','screen_date','industry_date')};print(v.pop() if len(v)==1 else 'mixed')" 2>/dev/null || true)
           if [ "$d" = "$(TZ=Asia/Seoul date +%F)" ]; then echo "done=1" >> "$GITHUB_OUTPUT"; echo "today's file exists, skipping"; fi
       - if: steps.check.outputs.done != '1'
         uses: actions/setup-python@v5
@@ -34,7 +34,7 @@ jobs:
         run: |
           for i in 1 2 3 4 5; do
             python screener.py
-            d=$(python -c "import json;print(json.load(open('charts/kr_screener.json')).get('date') or '')")
+            d=$(python -c "import json;j=json.load(open('charts/kr_screener.json'));v={j.get(k) for k in ('date','screen_date','industry_date')};print(v.pop() if len(v)==1 else 'mixed')")
             [ "$d" = "$(TZ=Asia/Seoul date +%F)" ] && break
             echo "not updated yet ($d), waiting"; sleep 300
           done
