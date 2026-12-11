@@ -1,139 +1,141 @@
 {
  "source": "https://trendscreeners.com",
  "min_avg_vol_k": 100,
- "date_text": "2026-12-10 마감 기준",
- "date": "2026-12-10",
+ "date_text": "2026-12-11 마감 기준",
+ "date": "2026-12-11",
  "entered": {
-  "total": 11,
-  "filtered": 7,
+  "total": 3,
+  "filtered": 1,
   "items": [
    {
-    "code": "456010",
-    "name": "아이씨티케이",
+    "code": "043590",
+    "name": "웰킵스하이텍",
     "industry": "비메모리/팹리스",
-    "close": "34,550원",
-    "chg": "+4.86%",
-    "avg_vol_k": 1138,
+    "close": "2,280원",
+    "chg": "+21.73%",
+    "avg_vol_k": 140,
     "rs": "98",
-    "rs_diff": "RS 98 → 98 (0)",
-    "trend": "7/8 → 8/8"
-   },
-   {
-    "code": "281820",
-    "name": "케이씨텍",
-    "industry": "반도체장비",
-    "close": "101,300원",
-    "chg": "+8.00%",
-    "avg_vol_k": 291,
-    "rs": "96",
-    "rs_diff": "RS 97 → 96 (−1)",
-    "trend": "7/8 → 8/8"
-   },
-   {
-    "code": "077500",
-    "name": "유니퀘스트",
-    "industry": "비메모리/팹리스",
-    "close": "10,960원",
-    "chg": "+6.30%",
-    "avg_vol_k": 532,
-    "rs": "95",
-    "rs_diff": "RS 95 → 95 (0)",
-    "trend": "6/8 → 8/8"
-   },
-   {
-    "code": "241710",
-    "name": "코스메카코리아",
-    "industry": "화장품",
-    "close": "118,700원",
-    "chg": "+2.42%",
-    "avg_vol_k": 113,
-    "rs": "91",
-    "rs_diff": "RS 90 → 91 (+1)",
-    "trend": "7/8 → 8/8"
-   },
-   {
-    "code": "003350",
-    "name": "한국화장품제조",
-    "industry": "화장품",
-    "close": "13,800원",
-    "chg": "+1.85%",
-    "avg_vol_k": 948,
-    "rs": "90",
-    "rs_diff": "RS 90 → 90 (0)",
-    "trend": "7/8 → 8/8"
-   },
-   {
-    "code": "181710",
-    "name": "NHN",
-    "industry": "인터넷/플랫폼",
-    "close": "67,400원",
-    "chg": "+6.48%",
-    "avg_vol_k": 271,
-    "rs": "86",
-    "rs_diff": "RS 61 → 86 (+25)",
-    "trend": "6/8 → 8/8"
-   },
-   {
-    "code": "020560",
-    "name": "아시아나항공",
-    "industry": "여행/레저",
-    "close": "8,640원",
-    "chg": "+3.47%",
-    "avg_vol_k": 128,
-    "rs": "85",
-    "rs_diff": "RS 76 → 85 (+9)",
+    "rs_diff": "RS 95 → 98 (+3)",
     "trend": "7/8 → 8/8"
    }
   ]
  },
  "exited": {
-  "total": 2,
-  "filtered": 0,
-  "items": []
- },
- "screen_date": "2026-12-10",
- "leaders": {
-  "matched": 15,
+  "total": 12,
+  "filtered": 7,
   "items": [
    {
-    "code": "489460",
-    "name": "바이오비쥬",
-    "industry": "미용기기",
-    "close": 18500,
-    "chg": -0.8,
-    "rs": 98,
-    "adr": 5.45,
-    "avg_vol_k": 119
+    "code": "092870",
+    "name": "엑시콘",
+    "industry": "반도체장비",
+    "close": "53,300원",
+    "chg": "−7.79%",
+    "avg_vol_k": 531,
+    "rs": "98",
+    "rs_diff": "RS 98 → 98 (0)",
+    "trend": "8/8 → 6/8"
    },
    {
-    "code": "051160",
-    "name": "지어소프트",
-    "industry": "인터넷/플랫폼",
-    "close": 16900,
-    "chg": -3.1,
-    "rs": 98,
-    "adr": 7.73,
-    "avg_vol_k": 102
+    "code": "456010",
+    "name": "아이씨티케이",
+    "industry": "비메모리/팹리스",
+    "close": "30,300원",
+    "chg": "−12.30%",
+    "avg_vol_k": 1146,
+    "rs": "98",
+    "rs_diff": "RS 98 → 98 (0)",
+    "trend": "8/8 → 7/8"
    },
    {
-    "code": "192820",
-    "name": "코스맥스",
+    "code": "281820",
+    "name": "케이씨텍",
+    "industry": "반도체장비",
+    "close": "95,700원",
+    "chg": "−5.06%",
+    "avg_vol_k": 292,
+    "rs": "96",
+    "rs_diff": "RS 96 → 96 (0)",
+    "trend": "8/8 → 7/8"
+   },
+   {
+    "code": "003350",
+    "name": "한국화장품제조",
     "industry": "화장품",
-    "close": 342500,
-    "chg": 3.63,
-    "rs": 97,
-    "adr": 6.96,
-    "avg_vol_k": 108
+    "close": "13,650원",
+    "chg": "−1.16%",
+    "avg_vol_k": 950,
+    "rs": "91",
+    "rs_diff": "RS 90 → 91 (+1)",
+    "trend": "8/8 → 7/8"
    },
    {
     "code": "012030",
     "name": "DB",
     "industry": "SW/AI",
-    "close": 2505,
-    "chg": -4.75,
+    "close": "2,160원",
+    "chg": "−12.73%",
+    "avg_vol_k": 1864,
+    "rs": "90",
+    "rs_diff": "RS 96 → 90 (−6)",
+    "trend": "8/8 → 7/8"
+   },
+   {
+    "code": "181710",
+    "name": "NHN",
+    "industry": "인터넷/플랫폼",
+    "close": "63,300원",
+    "chg": "−7.05%",
+    "avg_vol_k": 271,
+    "rs": "88",
+    "rs_diff": "RS 86 → 88 (+2)",
+    "trend": "8/8 → 7/8"
+   },
+   {
+    "code": "159010",
+    "name": "아스플로",
+    "industry": "반도체소재",
+    "close": "28,200원",
+    "chg": "−6.00%",
+    "avg_vol_k": 220,
+    "rs": "86",
+    "rs_diff": "RS 93 → 86 (−7)",
+    "trend": "8/8 → 6/8"
+   }
+  ]
+ },
+ "screen_date": "2026-12-11",
+ "leaders": {
+  "matched": 14,
+  "items": [
+   {
+    "code": "489460",
+    "name": "바이오비쥬",
+    "industry": "미용기기",
+    "close": 18460,
+    "chg": -0.27,
+    "rs": 98,
+    "adr": 5.46,
+    "avg_vol_k": 120
+   },
+   {
+    "code": "051160",
+    "name": "지어소프트",
+    "industry": "인터넷/플랫폼",
+    "close": 16540,
+    "chg": -3.56,
+    "rs": 97,
+    "adr": 7.73,
+    "avg_vol_k": 101
+   },
+   {
+    "code": "192820",
+    "name": "코스맥스",
+    "industry": "화장품",
+    "close": 339500,
+    "chg": -1.16,
     "rs": 96,
-    "adr": 7.72,
-    "avg_vol_k": 1794
+    "adr": 7.04,
+    "avg_vol_k": 107
    },
    {
     "code": "089860",
@@ -141,63 +143,73 @@
     "industry": "여행/레저",
     "close": 58200,
     "chg": -0.17,
-    "rs": 94,
-    "adr": 0.55,
-    "avg_vol_k": 186
-   },
-   {
-    "code": "028050",
-    "name": "삼성E&A",
-    "industry": "건설",
-    "close": 66300,
-    "chg": -1.04,
-    "rs": 93,
-    "adr": 5.99,
-    "avg_vol_k": 2676
-   },
-   {
-    "code": "161890",
-    "name": "한국콜마",
-    "industry": "화장품",
-    "close": 140100,
-    "chg": 5.5,
-    "rs": 93,
-    "adr": 6.57,
-    "avg_vol_k": 227
-   },
-   {
-    "code": "008930",
-    "name": "한미사이언스",
-    "industry": "제약",
-    "close": 58800,
-    "chg": 0.86,
-    "rs": 93,
-    "adr": 6.65,
-    "avg_vol_k": 258
+    "rs": 95,
+    "adr": 0.59,
+    "avg_vol_k": 189
    },
    {
     "code": "000400",
     "name": "롯데손해보험",
     "industry": "보험",
-    "close": 2660,
-    "chg": -0.19,
-    "rs": 92,
-    "adr": 2.77,
-    "avg_vol_k": 1298
+    "close": 2645,
+    "chg": -0.56,
+    "rs": 94,
+    "adr": 2.79,
+    "avg_vol_k": 1313
    },
    {
-    "code": "011200",
-    "name": "HMM",
-    "industry": "해운",
-    "close": 24750,
-    "chg": 0,
+    "code": "008930",
+    "name": "한미사이언스",
+    "industry": "제약",
+    "close": 57000,
+    "chg": -2.4,
+    "rs": 93,
+    "adr": 6.59,
+    "avg_vol_k": 258
+   },
+   {
+    "code": "161890",
+    "name": "한국콜마",
+    "industry": "화장품",
+    "close": 136300,
+    "chg": -2.92,
+    "rs": 93,
+    "adr": 6.61,
+    "avg_vol_k": 224
+   },
+   {
+    "code": "204620",
+    "name": "글로벌텍스프리",
+    "industry": "여행/레저",
+    "close": 6500,
+    "chg": 0.62,
+    "rs": 93,
+    "adr": 7.47,
+    "avg_vol_k": 1052
+   },
+   {
+    "code": "241710",
+    "name": "코스메카코리아",
+    "industry": "화장품",
+    "close": 116800,
+    "chg": -2.1,
     "rs": 92,
-    "adr": 3.35,
-    "avg_vol_k": 1472
+    "adr": 7.72,
+    "avg_vol_k": 109
+   },
+   {
+    "code": "028050",
+    "name": "삼성E&A",
+    "industry": "건설",
+    "close": 65000,
+    "chg": -2.84,
+    "rs": 91,
+    "adr": 5.87,
+    "avg_vol_k": 2670
    }
   ]
  },
- "industry_date": "2026-12-10",
+ "industry_date": "2026-12-11",
  "industries": {
   "total": 47,
   "items": [
@@ -206,15 +218,15 @@
     "name": "SW/AI",
     "sector": "IT/플랫폼",
     "score": 100.0,
-    "ret": "+23.9%",
-    "week_chg": "+2"
+    "ret": "+20.4%",
+    "week_chg": "+6"
    },
    {
     "rank": 2,
     "name": "로봇/자동화",
     "sector": "기계",
     "score": 97.8,
-    "ret": "+9.1%",
+    "ret": "+10.7%",
     "week_chg": "+36"
    },
    {
@@ -222,64 +234,64 @@
     "name": "화장품",
     "sector": "K-컬처",
     "score": 95.7,
-    "ret": "+8.0%",
+    "ret": "+7.0%",
     "week_chg": "+5"
    },
    {
     "rank": 4,
-    "name": "해운",
-    "sector": "조선/해운",
+    "name": "여행/레저",
+    "sector": "소비재",
     "score": 93.5,
-    "ret": "+5.8%",
-    "week_chg": "+6"
-   },
-   {
-    "rank": 5,
-    "name": "엔터/미디어",
-    "sector": "K-컬처",
-    "score": 91.3,
     "ret": "+3.7%",
     "week_chg": "-3"
    },
    {
+    "rank": 5,
+    "name": "해운",
+    "sector": "조선/해운",
+    "score": 91.3,
+    "ret": "+3.0%",
+    "week_chg": "+5"
+   },
+   {
     "rank": 6,
-    "name": "여행/레저",
-    "sector": "소비재",
+    "name": "엔터/미디어",
+    "sector": "K-컬처",
     "score": 89.1,
-    "ret": "+3.1%",
-    "week_chg": "-5"
+    "ret": "+3.0%",
+    "week_chg": "-4"
    },
    {
     "rank": 7,
     "name": "CDMO",
     "sector": "바이오",
     "score": 87.0,
-    "ret": "+2.6%",
-    "week_chg": "+8"
+    "ret": "+1.0%",
+    "week_chg": "+7"
    },
    {
     "rank": 8,
     "name": "우주항공",
     "sector": "방산",
     "score": 84.8,
-    "ret": "+1.7%",
-    "week_chg": "+28"
+    "ret": "+0.7%",
+    "week_chg": "+31"
    },
    {
     "rank": 9,
-    "name": "유틸리티",
-    "sector": "인프라",
+    "name": "미용기기",
+    "sector": "K-컬처",
     "score": 82.6,
-    "ret": "+1.0%",
-    "week_chg": "-2"
+    "ret": "0.0%",
+    "week_chg": "+16"
    },
    {
     "rank": 10,
-    "name": "미용기기",
-    "sector": "K-컬처",
+    "name": "게임",
+    "sector": "IT/플랫폼",
     "score": 80.4,
-    "ret": "+0.2%",
-    "week_chg": "+20"
+    "ret": "−0.6%",
+    "week_chg": "+3"
    }
   ]
  }
