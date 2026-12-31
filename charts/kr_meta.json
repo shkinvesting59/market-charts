@@ -13,17 +13,17 @@
  },
  "ecos": {
   "usdkrw": {
-   "date": "20261230",
-   "value": 1333.0,
-   "prev_date": "20261229",
-   "prev": 1330.3,
-   "chg": 2.7,
+   "date": "20261231",
+   "value": 1325.9,
+   "prev_date": "20261230",
+   "prev": 1333.0,
+   "chg": -7.1,
    "unit": "원"
   },
   "ktb3y": {
-   "date": "20261230",
+   "date": "20261231",
    "value": 3.511,
-   "prev_date": "20261229",
+   "prev_date": "20261230",
    "prev": 3.511,
    "chg": 0.0,
    "unit": "%"
@@ -31,5 +31,5 @@
  },
  "heatmap_date": "2026-12-30",
  "heatmap_n": 44,
- "generated_utc": "2026-12-31T06:38:52Z"
+ "generated_utc": "2026-12-31T08:27:33Z"
 }
